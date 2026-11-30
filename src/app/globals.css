@@ -951,29 +951,22 @@ main > .hero > .hero__buscador-wrap {
   gap: 8px;
 }
 @media (max-width: 1023px) {
+  main > .hero.hero--evolve {
+    --photo: 0px;
+    --ink: #fff;
+    --muted: #fff;
+    --line: rgb(255 255 255 / 0.4);
+    --line-strong: rgb(255 255 255 / 0.7);
+    background: #0f2e25;
+    color: #fff;
+  }
+  main > .hero--evolve > .hero__bg {
+    top: 0;
+    bottom: 0;
+    height: 100%;
+  }
   .hero--evolve > .hero__velo {
-    display: none;
-  }
-  .hero--evolve h1,
-  .hero--evolve .hero__lead {
-    color: var(--p-ink);
-  }
-  .hero--evolve h1 em {
-    color: var(--p-accent);
-  }
-  .hero--evolve .hero__kicker {
-    color: var(--p-muted);
-    opacity: 1;
-  }
-  .hero--evolve .btn-row .btn--secondary {
-    background: transparent;
-    color: var(--p-ink);
-    border-color: var(--line-strong);
-    backdrop-filter: none;
-  }
-  .hero--evolve .btn-row .btn--primary {
-    background: var(--p-action);
-    color: var(--p-action-ink);
+    background: linear-gradient(180deg, rgb(12 28 22 / 0.62) 0%, rgb(12 28 22 / 0.74) 45%, rgb(12 28 22 / 0.92) 100%);
   }
   .hero--evolve > .wrap > .hero-text {
     padding-bottom: 0;
@@ -981,12 +974,11 @@ main > .hero > .hero__buscador-wrap {
   main > .hero > .hero__buscador-wrap {
     position: relative;
     bottom: auto;
-    padding-top: var(--s-5);
+    padding-top: var(--s-6);
     padding-bottom: var(--s-7);
   }
   .buscador {
-    box-shadow: none;
-    border: 1px solid var(--line);
+    box-shadow: 0 16px 40px rgb(8 22 17 / 0.35);
     padding: 6px;
   }
   .buscador__form {
@@ -999,6 +991,54 @@ main > .hero > .hero__buscador-wrap {
   .buscador__enviar {
     margin: 8px 0 0;
     min-height: 52px;
+  }
+}
+@media (max-width: 639px) {
+  .hero--evolve h1 {
+    font-size: clamp(36px, 10.5vw, 44px);
+  }
+  .hero--evolve .hero__lead {
+    font-size: 16px;
+  }
+  .hero--evolve .hero__text > * + * {
+    margin-top: var(--s-4);
+  }
+  .hero--evolve .hero__text > .btn-row {
+    margin-top: var(--s-5);
+  }
+  .hero--evolve .btn-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--s-3);
+  }
+  .hero--evolve .btn-row .btn {
+    min-height: 48px;
+    padding-inline: 12px;
+    font-size: 15px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.2;
+  }
+  main > .hero > .hero__buscador-wrap {
+    padding-top: var(--s-5);
+    padding-bottom: var(--s-6);
+  }
+  .buscador__form {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .buscador__campo {
+    padding-inline: 14px;
+  }
+  .buscador__campo:nth-child(1) {
+    border-right: 1px solid #e3e7df;
+  }
+  .buscador__campo:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+  .buscador__enviar {
+    grid-column: 1 / -1;
+    margin: 6px 0 0;
+    min-height: 48px;
   }
 }
 
