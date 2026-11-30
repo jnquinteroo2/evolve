@@ -30,6 +30,11 @@ export function Servicios() {
                   </div>
                 ))}
               </dl>
+              {g.id === "construccion" ? (
+                <Link href="/construccion" className="link servicios__mas">
+                  Ver diseño, ingeniería y construcción
+                </Link>
+              ) : null}
             </article>
           ))}
         </div>

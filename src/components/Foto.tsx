@@ -2,11 +2,10 @@
 
 import type { CSSProperties, SyntheticEvent } from "react";
 import Image from "next/image";
-import type { Foto as TFoto } from "@/data/propiedades";
-import { srcFoto } from "@/lib/medios";
+import { srcFoto, type FotoBasica } from "@/lib/medios";
 
 type Props = {
-  foto: TFoto;
+  foto: FotoBasica;
   alt: string;
   sizes: string;
   className?: string;

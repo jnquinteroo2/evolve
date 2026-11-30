@@ -13,8 +13,8 @@ import { perfiles, perfilesDe, type Perfil } from "@/lib/perfiles";
 const cota = porSlug("casa-campestre-cota-el-abra")!;
 
 export const metadata = metadatosPagina({
-  titulo: "Evolve | Casas, apartamentos, edificios y bodegas en la sabana de Bogotá",
-  descripcion: `Inmobiliaria y constructora en Funza. ${disponibles.length} inmuebles en venta y arriendo en ${ciudadesDisponibles.join(", ")}, con fotos reales y atención por WhatsApp.`,
+  titulo: "Evolve | Inmobiliaria y constructora en la sabana de Bogotá",
+  descripcion: `Inmobiliaria y constructora en Funza. ${disponibles.length} inmuebles en venta y arriendo en ${ciudadesDisponibles.join(", ")}, con fotos reales.`,
   ruta: "/",
   absoluto: true,
   imagen: { url: urlFotoAbsoluta(cota.fotos[1]), alt: cota.altFotos[1] },

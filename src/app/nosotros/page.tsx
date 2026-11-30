@@ -9,7 +9,7 @@ const cajica = porSlug("casa-campestre-cajica")!;
 
 export const metadata = metadatosPagina({
   titulo: "Quiénes somos",
-  descripcion: "Evolve Inmobiliaria & Constructora ofrece soluciones integrales para personas, empresas e inversionistas que buscan encontrar, comercializar, desarrollar o transformar espacios.",
+  descripcion: "Inmobiliaria y constructora en Funza con soluciones integrales para personas, empresas e inversionistas que buscan comprar, vender o construir.",
   ruta: "/nosotros",
   imagen: { url: urlFotoAbsoluta(cajica.fotos[0]), alt: cajica.altFotos[0] },
 });

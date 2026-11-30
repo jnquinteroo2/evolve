@@ -2,12 +2,14 @@ import type { Foto, Video } from "@/data/propiedades";
 
 const conAjustes = (url: string, ajustes: string) => url.replace("/upload/", `/upload/${ajustes}/`);
 
-export function srcFoto(f: Foto) {
+export type FotoBasica = Pick<Foto, "url" | "width" | "height" | "recorte">;
+
+export function srcFoto(f: FotoBasica) {
   const r = f.recorte;
   return r ? conAjustes(f.url, `c_crop,x_${r.x},y_${r.y},w_${r.width},h_${r.height}`) : f.url;
 }
 
-export function urlFotoAbsoluta(f: Foto, ancho = 1200, alto = 630) {
+export function urlFotoAbsoluta(f: FotoBasica, ancho = 1200, alto = 630) {
   return srcFoto(f).replace(/\/(v\d+\/)/, `/f_jpg,q_auto,c_fill,g_auto,w_${ancho},h_${alto}/$1`);
 }
 

@@ -5,7 +5,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { BarraAccion } from "@/components/site/BarraAccion";
 import { sitio } from "@/lib/sitio";
-import { jsonLdAgencia } from "@/lib/seo";
+import { jsonLdAgencia, jsonLdSeguro } from "@/lib/seo";
 
 const jakarta = localFont({
   src: [
@@ -19,7 +19,7 @@ const jakarta = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(sitio.url),
-  title: { default: "Evolve | Casas, bodegas y lotes en la sabana de Bogotá", template: "%s | Evolve Inmobiliaria & Constructora" },
+  title: { default: "Evolve | Casas, bodegas y lotes en la sabana de Bogotá", template: "%s | Evolve" },
   description: sitio.descripcion,
   applicationName: sitio.nombre,
   openGraph: { type: "website", locale: "es_CO", siteName: sitio.nombre },
@@ -44,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: scriptJs }} />
       </head>
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdAgencia()) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdSeguro(jsonLdAgencia()) }} />
         <Header />
         <main id="contenido">{children}</main>
         <Footer />

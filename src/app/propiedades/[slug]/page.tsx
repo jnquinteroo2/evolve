@@ -7,7 +7,7 @@ import { VideoPropiedad } from "@/components/propiedad/VideoPropiedad";
 import { BotonWhatsApp } from "@/components/site/BotonWhatsApp";
 import { porSlug, propiedades, relacionadas } from "@/data/propiedades";
 import { nombreCategoria, nombreOperacion, textoPrecio, ubicacionLarga } from "@/lib/formato";
-import { jsonLdPropiedad, metadatosPagina } from "@/lib/seo";
+import { jsonLdMigas, jsonLdPropiedad, jsonLdSeguro, metadatosPagina } from "@/lib/seo";
 import { urlFotoAbsoluta } from "@/lib/medios";
 import { mensajePropiedad } from "@/lib/whatsapp";
 import { Compartir } from "@/components/propiedad/Compartir";
@@ -43,7 +43,19 @@ export default async function Ficha({ params }: PageProps<"/propiedades/[slug]">
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdPropiedad(p)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdSeguro(jsonLdPropiedad(p)) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdSeguro(
+            jsonLdMigas([
+              { nombre: "Inicio", ruta: "" },
+              { nombre: "Propiedades", ruta: "/propiedades" },
+              { nombre: p.titulo, ruta: `/propiedades/${p.slug}` },
+            ]),
+          ),
+        }}
+      />
       <section className="section ficha libre" aria-labelledby="ficha-h" data-barra={vendida ? "oculta" : "ficha"} data-barra-mensaje={vendida ? undefined : mensaje}>
         <div className="wrap">
           <Link href="/propiedades" className="ficha__volver">

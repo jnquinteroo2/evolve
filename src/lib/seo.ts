@@ -8,6 +8,18 @@ function absoluta(url: string) {
   return url.startsWith("http") ? url : `${sitio.url}${url}`;
 }
 
+export function jsonLdSeguro(datos: unknown) {
+  return JSON.stringify(datos).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
+}
+
+export function jsonLdMigas(migas: { nombre: string; ruta: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: migas.map((m, i) => ({ "@type": "ListItem", position: i + 1, name: m.nombre, item: `${sitio.url}${m.ruta}` })),
+  };
+}
+
 export function jsonLdAgencia() {
   return {
     "@context": "https://schema.org",

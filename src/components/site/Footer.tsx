@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
-import { navegacion, sitio } from "@/lib/sitio";
+import { legales, navegacion, sitio } from "@/lib/sitio";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
 
 export function Footer() {
@@ -46,7 +46,13 @@ export function Footer() {
       </div>
       <div className="wrap pie__legal">
         <span>© {new Date().getFullYear()} Evolve Inmobiliaria & Constructora</span>
-        <span>Venta · Arriendo · Avalúos · Construcción</span>
+        <nav className="pie__legales" aria-label="Legal">
+          {legales.map((l) => (
+            <Link key={l.href} href={l.href} prefetch={false}>
+              {l.texto}
+            </Link>
+          ))}
+        </nav>
       </div>
     </footer>
   );
