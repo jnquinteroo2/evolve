@@ -1882,16 +1882,27 @@ html.js img.foto:not([data-cargada]) {
 }
 html.js :has(> img.foto:not([data-cargada])) {
   background-color: #e3e9e0;
+  isolation: isolate;
+}
+.foto-brillo {
+  display: none;
+}
+html.js .foto-brillo:has(+ img.foto:not([data-cargada])) {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background-image: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.55) 50%, transparent 80%);
-  background-size: 220% 100%;
   animation: brillo 1.4s linear infinite;
+  will-change: transform;
 }
 @keyframes brillo {
   from {
-    background-position: 120% 0;
+    transform: translateX(-100%);
   }
   to {
-    background-position: -120% 0;
+    transform: translateX(100%);
   }
 }
 
@@ -1948,11 +1959,11 @@ html.js :has(> img.foto:not([data-cargada])) {
     }
     @keyframes descubrir {
       from {
-        clip-path: inset(10% 6% 0 6% round var(--r-lg));
+        transform: translateY(4%) scale(0.92);
         opacity: 0.4;
       }
       to {
-        clip-path: inset(0 0 0 0 round var(--r-lg));
+        transform: none;
         opacity: 1;
       }
     }

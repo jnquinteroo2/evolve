@@ -37,7 +37,7 @@ export function Foto({ foto, alt, sizes, className, prioridad = false, fill = tr
   if (prioridad) preload(src, { as: "image", imageSrcSet: srcSet, imageSizes: sizes, fetchPriority: "high" });
   const clases = [prioridad ? null : "foto", className].filter(Boolean).join(" ") || undefined;
   const estiloFinal = { ...(fill ? llenar : { color: "transparent" }), ...(estilo as CSSProperties | undefined) };
-  return (
+  const imagen = (
     <img
       src={src}
       srcSet={srcSet}
@@ -50,5 +50,12 @@ export function Foto({ foto, alt, sizes, className, prioridad = false, fill = tr
       decoding="async"
       {...(fill ? {} : { width: foto.width, height: foto.height })}
     />
+  );
+  if (prioridad || !fill) return imagen;
+  return (
+    <>
+      <span className="foto-brillo" aria-hidden="true" />
+      {imagen}
+    </>
   );
 }
