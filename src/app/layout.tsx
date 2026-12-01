@@ -1,11 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import { Header } from "@/components/site/Header";
-import { Footer } from "@/components/site/Footer";
-import { BarraAccion } from "@/components/site/BarraAccion";
 import { sitio } from "@/lib/sitio";
-import { jsonLdAgencia, jsonLdSeguro } from "@/lib/seo";
 
 const jakarta = localFont({
   src: [
@@ -43,13 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: scriptJs }} />
       </head>
-      <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdSeguro(jsonLdAgencia()) }} />
-        <Header />
-        <main id="contenido">{children}</main>
-        <Footer />
-        <BarraAccion />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

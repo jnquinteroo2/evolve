@@ -64,3 +64,6 @@ _medios
 public/fotos-local
 _revision/*.tmp
 .claude/
+
+.dev.vars
+.wrangler/

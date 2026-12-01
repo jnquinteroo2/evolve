@@ -1,17 +1,17 @@
 import Link from "next/link";
 import { Foto } from "@/components/Foto";
-import { porSlug } from "@/data/propiedades";
+import { fotoDe } from "@/lib/vitrina";
 import { pilares, zonas } from "@/lib/contenido";
 import { metadatosPagina } from "@/lib/seo";
 import { urlFotoAbsoluta } from "@/lib/medios";
 
-const cajica = porSlug("casa-campestre-cajica")!;
+const cajica = fotoDe("casa-campestre-cajica", 0);
 
 export const metadata = metadatosPagina({
   titulo: "Quiénes somos",
   descripcion: "Inmobiliaria y constructora en Funza con soluciones integrales para personas, empresas e inversionistas que buscan comprar, vender o construir.",
   ruta: "/nosotros",
-  imagen: { url: urlFotoAbsoluta(cajica.fotos[0]), alt: cajica.altFotos[0] },
+  imagen: { url: urlFotoAbsoluta(cajica.foto), alt: cajica.alt },
 });
 
 export default function PaginaNosotros() {
@@ -52,7 +52,7 @@ export default function PaginaNosotros() {
           </div>
         </div>
         <figure className="nosotros__foto frame frame--photo">
-          <Foto foto={cajica.fotos[0]} alt={cajica.altFotos[0]} sizes="(min-width: 1024px) 560px, 100vw" className="frame__img" prioridad />
+          <Foto foto={cajica.foto} alt={cajica.alt} sizes="(min-width: 1024px) 560px, 100vw" className="frame__img" prioridad />
         </figure>
         </div>
       </div>
