@@ -19,7 +19,7 @@ export function Perfiles({ items }: { items: Item[] }) {
           {items.map(({ perfil, total, foto, alt }) => (
             <li key={perfil}>
               <Link href={`/propiedades?perfil=${perfil}`} className="perfil">
-                <Foto foto={foto} alt={alt} sizes="(min-width: 1024px) 420px, 100vw" className="perfil__img" />
+                <Foto foto={foto} alt={alt} sizes="(min-width: 1024px) 420px, calc(100vw - 48px)" className="perfil__img" />
                 <div className="perfil__texto">
                   <h3>{infoPerfil[perfil].titulo}</h3>
                   <p>{infoPerfil[perfil].texto}</p>

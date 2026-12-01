@@ -17,7 +17,7 @@ export function Destacadas({ lista, total }: { lista: Propiedad[]; total: number
         <ul className="destacadas__lista">
           {lista.map((p, i) => (
             <li key={p.slug} className={i === 0 ? "destacadas__principal" : undefined}>
-              <Tarjeta p={p} destacada={i === 0} sizes={i === 0 ? "(min-width: 1024px) 860px, 100vw" : "(min-width: 1024px) 420px, (min-width: 640px) 50vw, 100vw"} />
+              <Tarjeta p={p} destacada={i === 0} sizes={i === 0 ? "(min-width: 1280px) 780px, (min-width: 1024px) 60vw, calc(100vw - 48px)" : "(min-width: 1280px) 420px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, calc(100vw - 48px)"} />
             </li>
           ))}
         </ul>

@@ -31,7 +31,8 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-const scriptJs = "document.documentElement.classList.add('js')";
+const scriptJs =
+  "document.documentElement.classList.add('js');var m=function(e){var t=e.target;t&&t.tagName==='IMG'&&t.classList.contains('foto')&&(t.dataset.cargada='')};document.addEventListener('load',m,true);document.addEventListener('error',m,true);";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

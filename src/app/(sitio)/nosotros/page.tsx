@@ -52,7 +52,7 @@ export default function PaginaNosotros() {
           </div>
         </div>
         <figure className="nosotros__foto frame frame--photo">
-          <Foto foto={cajica.foto} alt={cajica.alt} sizes="(min-width: 1024px) 560px, 100vw" className="frame__img" prioridad />
+          <Foto foto={cajica.foto} alt={cajica.alt} sizes="(min-width: 1024px) 560px, calc(100vw - 48px)" className="frame__img" prioridad />
         </figure>
         </div>
       </div>

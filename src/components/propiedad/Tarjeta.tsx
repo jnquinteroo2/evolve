@@ -5,14 +5,14 @@ import { nombreCategoria, nombreOperacion, textoPrecio, ubicacionCorta } from "@
 
 type Props = { p: Propiedad; nivel?: "h2" | "h3"; sizes?: string; destacada?: boolean; prioridad?: boolean };
 
-export function Tarjeta({ p, nivel = "h3", sizes = "(min-width: 1024px) 420px, (min-width: 640px) 50vw, 100vw", destacada = false, prioridad = false }: Props) {
+export function Tarjeta({ p, nivel = "h3", sizes = "(min-width: 1280px) 420px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, calc(100vw - 48px)", destacada = false, prioridad = false }: Props) {
   const Titulo = nivel;
   const precio = textoPrecio(p.precio);
   const vendida = p.estado === "vendida";
   return (
     <Link href={`/propiedades/${p.slug}`} className={`tarjeta${destacada ? " tarjeta--grande" : ""}${vendida ? " tarjeta--vendida" : ""}`}>
       <div className="tarjeta__foto">
-        <Foto foto={p.fotos[p.portada]} alt={p.altFotos[p.portada]} sizes={sizes} className="frame__img" prioridad={prioridad} />
+        <Foto foto={p.fotos[p.portada]} alt={p.altFotos[p.portada]} sizes={sizes} className="frame__img" prioridad={prioridad} aspecto={destacada ? undefined : "4:3"} />
         <span className="tarjeta__sello">{vendida ? "Vendida" : nombreOperacion[p.operacion]}</span>
         <span className="tarjeta__fotos tabular" aria-hidden="true">
           {p.fotos.length} fotos

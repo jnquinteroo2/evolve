@@ -17,26 +17,20 @@ export function BarraAccion() {
     const mensaje = marca?.dataset.barraMensaje;
     const oculta = marca?.dataset.barra === "oculta";
     const objetivos = [...document.querySelectorAll<HTMLElement>("main [data-accion-principal], footer [data-accion-principal]")];
-    let marco = 0;
-    const revisar = () => {
-      cancelAnimationFrame(marco);
-      marco = requestAnimationFrame(() => {
-        const alto = window.innerHeight;
-        const enPantalla = objetivos.some((o) => {
-          const r = o.getBoundingClientRect();
-          return r.bottom > 0 && r.top < alto && r.width > 0;
-        });
-        setEstado({ visible: !enPantalla, mensaje, oculta });
-      });
-    };
-    revisar();
-    window.addEventListener("scroll", revisar, { passive: true });
-    window.addEventListener("resize", revisar, { passive: true });
-    return () => {
-      cancelAnimationFrame(marco);
-      window.removeEventListener("scroll", revisar);
-      window.removeEventListener("resize", revisar);
-    };
+    const visibles = new Set<Element>();
+    if (!objetivos.length) {
+      const id = requestAnimationFrame(() => setEstado({ visible: true, mensaje, oculta }));
+      return () => cancelAnimationFrame(id);
+    }
+    const observador = new IntersectionObserver((entradas) => {
+      for (const e of entradas) {
+        if (e.isIntersecting) visibles.add(e.target);
+        else visibles.delete(e.target);
+      }
+      setEstado({ visible: visibles.size === 0, mensaje, oculta });
+    });
+    for (const o of objetivos) observador.observe(o);
+    return () => observador.disconnect();
   }, [ruta]);
 
   const mostrar = estado.visible && !estado.oculta;

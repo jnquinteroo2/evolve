@@ -36,7 +36,7 @@ export function Vender({ foto, alt }: { foto: TFoto; alt: string }) {
             </div>
           </div>
           <figure className="vender__foto">
-            <Foto foto={foto} alt={alt} sizes="(min-width: 1024px) 560px, 100vw" className="frame__img" />
+            <Foto foto={foto} alt={alt} sizes="(min-width: 1024px) 560px, calc(100vw - 48px)" className="frame__img" />
           </figure>
         </div>
       </div>

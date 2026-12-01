@@ -71,9 +71,9 @@ export function Galeria({ titulo, fotos, alts }: Props) {
             aria-label={`Ampliar foto ${i + 1} de ${total}: ${alts[i]}`}
           >
             {i === 0 ? (
-              <Foto foto={f} alt={alts[i]} sizes="(min-width: 1024px) 760px, 100vw" prioridad className="frame__img" />
+              <Foto foto={f} alt={alts[i]} sizes="(min-width: 1024px) 640px, calc(100vw - 48px)" prioridad className="frame__img" />
             ) : (
-              <Foto foto={f} alt={alts[i]} sizes="(min-width: 1024px) 380px, 50vw" className="frame__img" />
+              <Foto foto={f} alt={alts[i]} sizes="(min-width: 1024px) 320px, calc(50vw - 32px)" className="frame__img" />
             )}
           </button>
         ))}

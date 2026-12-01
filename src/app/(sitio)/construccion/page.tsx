@@ -51,7 +51,7 @@ export default function PaginaConstruccion() {
               </div>
             </div>
             <figure className="obra-inicio__foto">
-              <Foto foto={salon} alt={salon.alt} sizes="(min-width: 1024px) 640px, 100vw" className="frame__img" prioridad />
+              <Foto foto={salon} alt={salon.alt} sizes="(min-width: 1024px) 640px, calc(100vw - 48px)" className="frame__img" prioridad />
             </figure>
           </div>
         </div>
@@ -67,7 +67,7 @@ export default function PaginaConstruccion() {
             {etapasObra.map((e, i) => (
               <li key={e.titulo} className="obra-etapa">
                 <figure className="obra-etapa__foto">
-                  <Foto foto={e.foto} alt={e.foto.alt} sizes="(min-width: 1024px) 400px, 100vw" className="frame__img" />
+                  <Foto foto={e.foto} alt={e.foto.alt} sizes="(min-width: 1024px) 420px, calc(100vw - 48px)" className="frame__img" />
                 </figure>
                 <span className="obra__num tabular">0{i + 1}</span>
                 <h3>{e.titulo}</h3>
@@ -120,7 +120,7 @@ export default function PaginaConstruccion() {
               <h2 id="ingenieria-h">Ingeniería civil y estructural</h2>
               <p className="obra-ingenieria__lead">Obras completas, de la estructura a las redes y la energía.</p>
               <figure className="obra-ingenieria__foto">
-                <Foto foto={obra} alt={obra.alt} sizes="(min-width: 1024px) 420px, 100vw" className="frame__img" />
+                <Foto foto={obra} alt={obra.alt} sizes="(min-width: 1024px) 420px, calc(100vw - 48px)" className="frame__img" />
               </figure>
             </div>
             <ul className="obra-ingenieria__lista">
